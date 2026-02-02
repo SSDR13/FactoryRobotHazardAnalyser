@@ -39,19 +39,21 @@ public class FactoryRobotHazardAnalyzer {
             throw new RobotSafetyException("Error: Unsupported machinery state");
         }
 
-        double machineRiskFactor = 0.0;
-        switch (machineryState) {
-            case "Worn":
-                machineRiskFactor = 1.3;
-                break;
-            case "Faulty":
-                machineRiskFactor = 2.0;
-                break;
-            case "Critical":
-                machineRiskFactor = 3.0;
-                break;
-        }
+        double machineRiskFactor = getMachineRiskFactor(machineryState);
 
         return ((1.0 - armPrecision) * 15.0) + (workerDensity * machineRiskFactor);
+    }
+
+    private static double getMachineRiskFactor(String machineryState) {
+        switch (machineryState) {
+            case "Worn":
+                return 1.3;
+            case "Faulty":
+                return 2.0;
+            case "Critical":
+                return 3.0;
+            default:
+                return 0.0; // Should not happen if validated
+        }
     }
 }
